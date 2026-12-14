@@ -1,19 +1,19 @@
 ---
 layout: page
-title: Essays
+title: Writing
+permalink: /essays/
 ---
-<div class="posts">
+
+<ul class="post-list">
   {% for post in site.posts %}
     {% if post.visible != 0 %}
-    <div class="post">
-      <h2 class="post-title">
-        <a href="{{ post.url | absolute_url }}">
-          {{ post.title }}
-        </a>
-      </h2>
-      <span class="post-date">{{ post.date | date_to_string }}</span>
-      <span>{{post.summary}}</span>
-    </div>
+    <li>
+      <div>
+        <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+        {% if post.summary %}<p class="summary">{{ post.summary }}</p>{% endif %}
+      </div>
+      <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %-d, %Y" }}</time>
+    </li>
     {% endif %}
   {% endfor %}
-</div>
+</ul>

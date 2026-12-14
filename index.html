@@ -1,39 +1,51 @@
 ---
 layout: default
-title: Home
+title: Rahul Bansal
 ---
 
-<div class="posts">
-  {% for post in paginator.posts %}
-  {% if post.visible != 0 %}
-  <div class="post">
-    <h1 class="post-title">
-      <a href="{{ post.url | absolute_url }}">
-        {{ post.title }}
-      </a>
-    </h1>
+<section class="intro">
+  <h1 class="hero">Hi, I'm Rahul.</h1>
+  <p class="lede">I build software products and try to turn them into businesses that last. Right now I am building <a href="https://www.dictationdaddy.com">Dictation Daddy</a>, a medical dictation app for doctors and clinicians.</p>
+  <p>Before this I was an engineer at Microsoft (Teams and Cortana), Directi and Bloomreach, and co-founded Zenlor, a supply chain tool for garment factories. Since 2023 I have shipped a string of small products on my own. This site is where I write about what worked and what did not.</p>
+</section>
 
-    <span class="post-date">{{ post.date | date_to_string }}</span>
+<section class="block">
+  <h2 class="section-title">Building now</h2>
+  <ul class="cards">
+    <li class="card">
+      <a class="card-title" href="https://www.dictationdaddy.com">Dictation Daddy</a>
+      <p>Medical dictation for doctors on Mac, Windows, Chrome and Android. It gets medical terms right and works with SpeechMike and PowerMic.</p>
+    </li>
+    <li class="card">
+      <a class="card-title" href="https://unmarktext.com">Unmark Text</a>
+      <p>A free, open-source tool that finds and removes invisible Unicode characters from text. Runs in your browser.</p>
+    </li>
+  </ul>
+</section>
 
-    {{ post.content }}
-  </div>
-  {% endif %}
-  {% endfor %}
-</div>
+<section class="block">
+  <h2 class="section-title">Writing</h2>
+  <ul class="post-list">
+    {% assign shown = 0 %}
+    {% for post in site.posts %}
+      {% if post.visible != 0 and shown < 6 %}
+        {% assign shown = shown | plus: 1 %}
+        <li>
+          <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%b %Y" }}</time>
+        </li>
+      {% endif %}
+    {% endfor %}
+  </ul>
+  <p class="more"><a href="{{ '/essays/' | relative_url }}">All writing</a></p>
+</section>
 
-<div class="pagination">
-  {% if paginator.next_page %}
-    <a class="pagination-item older" href="{{ paginator.next_page_path | absolute_url }}">Older</a>
-  {% else %}
-    <span class="pagination-item older">Older</span>
-  {% endif %}
-  {% if paginator.previous_page %}
-    {% if paginator.page == 2 %}
-      <a class="pagination-item newer" href="{{ '/' | absolute_url }}">Newer</a>
-    {% else %}
-      <a class="pagination-item newer" href="{{ paginator.previous_page_path | absolute_url }}">Newer</a>
-    {% endif %}
-  {% else %}
-    <span class="pagination-item newer">Newer</span>
-  {% endif %}
-</div>
+<section class="block">
+  <h2 class="section-title">Earlier projects</h2>
+  <p>Blinkcuts, Namora, WhatsApp CRM, Orso, Tupik, StashLeads, Stormy and Zenlor. What each one tried and what I learned is on the <a href="{{ '/Products/' | relative_url }}">projects page</a>.</p>
+</section>
+
+<section class="block">
+  <h2 class="section-title">Say hello</h2>
+  <p>The fastest way to reach me is a DM on X at <a href="https://twitter.com/BansalRahul14">@BansalRahul14</a>. I reply to every message. You can also find me on <a href="https://github.com/rahulbansal16">GitHub</a> and <a href="https://www.linkedin.com/in/rahulbansalrb/">LinkedIn</a>, or email bansal.rahul14 at gmail.com.</p>
+</section>

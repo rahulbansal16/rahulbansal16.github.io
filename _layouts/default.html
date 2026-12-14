@@ -1,31 +1,34 @@
 <!DOCTYPE html>
-<html lang="en-us">
-
+<html lang="en">
   {% include head.html %}
-
   <body>
-
-    {% include sidebar.html %}
-
-    <!-- Wrap is the content to shift when toggling the sidebar. We wrap the
-         content to avoid any CSS collisions with our real content. -->
-    <div class="wrap">
-      <div class="masthead">
-        <div class="container">
-          <h3 class="masthead-title">
-            <a href="{{ site.baseurl }}/" title="Home">{{ site.title }}</a>
-            <small>{{ site.tagline }}</small>
-          </h3>
-        </div>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="site-name" href="{{ '/' | relative_url }}">Rahul Bansal</a>
+        <nav class="site-nav" aria-label="Main">
+          {% assign nav = "/essays/|Writing,/Products/|Projects,/now/|Now,/about/|About" | split: "," %}
+          {% for item in nav %}
+            {% assign parts = item | split: "|" %}
+            <a href="{{ parts[0] | relative_url }}"{% if page.url == parts[0] %} aria-current="page"{% endif %}>{{ parts[1] }}</a>
+          {% endfor %}
+        </nav>
       </div>
+    </header>
 
-      <div class="container content">
-        {{ content }}
+    <main class="container content">
+      {{ content }}
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <span>&copy; {{ site.time | date: "%Y" }} Rahul Bansal</span>
+        <span class="footer-links">
+          <a href="https://twitter.com/{{ site.author.twitter }}">X</a>
+          <a href="https://github.com/{{ site.author.github }}">GitHub</a>
+          <a href="https://www.linkedin.com/in/{{ site.author.linkedin }}/">LinkedIn</a>
+          <a href="{{ '/atom.xml' | relative_url }}">RSS</a>
+        </span>
       </div>
-    </div>
-
-    <label for="sidebar-checkbox" class="sidebar-toggle"></label>
-
-    <script src='{{ site.baseurl }}/public/js/script.js'></script>
+    </footer>
   </body>
 </html>

@@ -1,22 +1,40 @@
-# Setup
-title:               Rahul's
-tagline:             'Personal Blog'
-description:         'Welcome To My Digital Garden.'
+# Site
+title:               Rahul Bansal
+tagline:             'Founder of Dictation Daddy'
+description:         'Rahul Bansal builds software products. Currently building Dictation Daddy, a medical dictation app for clinicians.'
 url:                 https://bansalrahul.com
 baseurl:             ''
-paginate:            5
 permalink:           pretty
+timezone:            Asia/Kolkata
 
-# About/contact
 author:
   name:              Rahul Bansal
-  url:               https://twitter.com/BansalRahul14
+  url:               https://bansalrahul.com
   email:             bansal.rahul14@gmail.com
+  twitter:           BansalRahul14
+  github:            rahulbansal16
+  linkedin:          rahulbansalrb
 
-# Gems
+twitter:
+  username:          BansalRahul14
+
 plugins:
-  - jekyll-paginate
+  - jekyll-seo-tag
+  - jekyll-sitemap
 
-# Custom vars
-version:             1.1.0
-google_analytics_id: YBXG5G3E48
+google_analytics_id: G-YBXG5G3E48
+
+exclude:
+  - GemFile
+  - GemFile.lock
+  - Gemfile
+  - Gemfile.lock
+  - README.md
+  - LICENSE.md
+  - Fit.md
+  - _rough
+  - _posture
+  - _weekly
+  - dont_publish
+  - vendor
+  - .jekyll-cache
